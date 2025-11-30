@@ -1,5 +1,5 @@
 module Matrix (
-    Matrix (..),
+    Matrix(..),
     fromList,
     toList,
     scale,
@@ -16,7 +16,7 @@ module Matrix (
     rowMatrix,
     colMatrix,
     rowMatrices,
-    colMatrices
+    colMatrices,
 ) where
 
 import Control.Monad
@@ -31,9 +31,9 @@ data Matrix a = Matrix
     deriving (Eq)
 
 instance (Ord a) => Ord (Matrix a) where
-  compare (Matrix r c a) (Matrix r' c' a')
-    | r == r' && c == c' = compare (elems a) (elems a')
-    | otherwise = error "lexigraphical incomparable"
+    compare (Matrix r c a) (Matrix r' c' a')
+        | r == r' && c == c' = compare (elems a) (elems a')
+        | otherwise = error "lexigraphical incomparable"
 
 fromList :: Int -> Int -> [[a]] -> Matrix a
 fromList r c xss
@@ -114,14 +114,14 @@ a <||> b = trans $ trans a <=> trans b
 
 rowMatrix :: Int -> Matrix a -> Matrix a
 rowMatrix i (Matrix r c a)
-    | 0 <= i && i <= r = Matrix 1 c $ ixmap ((1, 1), (1, c)) (\(1, j) -> (i, j)) a
+    | 1 <= i && i <= r = Matrix 1 c $ ixmap ((1, 1), (1, c)) (\(1, j) -> (i, j)) a
     | otherwise = error "invalid index"
 
 colMatrix :: Int -> Matrix a -> Matrix a
 colMatrix j m = trans $ rowMatrix j $ trans m
 
 rowMatrices :: Matrix a -> [Matrix a]
-rowMatrices m = [rowMatrix i m | i <- [1..nrows m]]
+rowMatrices m = [rowMatrix i m | i <- [1 .. nrows m]]
 
 colMatrices :: Matrix a -> [Matrix a]
-colMatrices m = [colMatrix i m | i <- [1..ncols m]]
+colMatrices m = [colMatrix i m | i <- [1 .. ncols m]]
